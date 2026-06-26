@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI产品经理AI技术全景图与本质逻辑手册</title>
+  <style>
+    :root {
+      --ink: #12213a;
+      --muted: #637083;
+      --blue: #2f6fb4;
+      --blue-soft: #eaf2fb;
+      --line: #d8e0ea;
+      --fill: #f6f8fb;
+      --fill-strong: #e8eef5;
+      --green: #dff0e6;
+      --green-ink: #185b3b;
+      --amber: #fff3cf;
+      --amber-ink: #73540b;
+      --red: #f7e4e4;
+      --paper: #ffffff;
+      --sidebar: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: 76px;
+      background:
+        radial-gradient(circle at top left, rgba(47, 111, 180, 0.12), transparent 32rem),
+        linear-gradient(180deg, #f3f6fb 0%, #edf2f7 100%);
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    .site-nav {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 10px 0;
+      background: rgba(247, 250, 253, 0.88);
+      border-bottom: 1px solid rgba(216, 224, 234, 0.92);
+      box-shadow: 0 8px 30px rgba(31, 45, 61, 0.07);
+      backdrop-filter: blur(14px);
+    }
+    .site-nav-inner {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .site-brand {
+      color: var(--ink);
+      font-weight: 760;
+      text-decoration: none;
+    }
+    .site-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .site-links a {
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: #536176;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+    .site-links a:hover,
+    .site-links a.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 228px minmax(0, 1fr);
+      gap: 28px;
+      width: min(1280px, calc(100vw - 32px));
+      margin: 18px auto 24px;
+      align-items: start;
+    }
+    aside {
+      position: sticky;
+      top: 94px;
+      max-height: calc(100vh - 110px);
+      overflow: auto;
+      padding: 14px;
+      background: rgba(248, 250, 252, 0.62);
+      border: 1px solid rgba(216, 224, 234, 0.72);
+      border-radius: 12px;
+      box-shadow: none;
+      backdrop-filter: blur(12px);
+    }
+    aside nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-title {
+      display: block;
+      margin: 0 0 10px;
+      padding: 0 0 10px;
+      color: #4a5870;
+      font-size: 0.88rem;
+      font-weight: 690;
+      line-height: 1.35;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(216, 224, 234, 0.86);
+    }
+    .toc-link {
+      display: block;
+      border-radius: 7px;
+      color: #6f7b8f;
+      text-decoration: none;
+      line-height: 1.38;
+      padding: 5px 7px;
+      font-size: 0.82rem;
+      font-weight: 520;
+    }
+    .toc-link:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .toc-link.level-1 { color: #55647a; font-weight: 620; }
+    .toc-link.level-2 { padding-left: 16px; font-size: 0.79rem; }
+    .toc-link.level-3 { padding-left: 25px; font-size: 0.76rem; color: #8a94a5; }
+    main {
+      min-width: 0;
+      padding: 54px 60px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 20px 64px rgba(31, 45, 61, 0.11);
+    }
+    .doc-title {
+      margin: 0 0 8px !important;
+      padding: 0 0 16px !important;
+      color: var(--ink);
+      font-size: 2rem;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      scroll-margin-top: 96px;
+      margin: 38px 0 18px;
+      color: var(--ink);
+      font-size: 2rem;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 12px;
+    }
+    h1:first-child { margin-top: 0; }
+    h2 {
+      scroll-margin-top: 96px;
+      margin: 30px 0 12px;
+      color: var(--blue);
+      font-size: 1.45rem;
+      line-height: 1.35;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--blue-soft), rgba(234, 242, 251, 0));
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+    }
+    h3 {
+      scroll-margin-top: 96px;
+      margin: 22px 0 10px;
+      color: #1f4d78;
+      font-size: 1.15rem;
+    }
+    h4 { color: var(--ink); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 16px 1.3em; padding: 0; }
+    li { margin: 4px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px;
+      table-layout: fixed;
+      font-size: 0.95rem;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 var(--line);
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th {
+      background: var(--fill-strong);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: center;
+    }
+    tr:nth-child(even) td { background: #fbfcfe; }
+    td.row-head {
+      background: #f1f4f8;
+      color: var(--ink);
+      font-weight: 720;
+    }
+    .callout-table {
+      border-left: 5px solid var(--blue);
+      background: var(--blue-soft);
+    }
+    .callout-table td {
+      background: var(--blue-soft) !important;
+      font-weight: 560;
+      color: var(--ink);
+      border-color: #cfe0f3;
+    }
+    .compact-card-table td {
+      background: #fbfcfe;
+    }
+    .flow-table {
+      table-layout: auto;
+      background: transparent;
+      box-shadow: none;
+    }
+    .flow-table th,
+    .flow-table td {
+      text-align: center;
+      border-color: #d7e2ef;
+      background: #f8fbff;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .flow-table .arrow-cell {
+      color: var(--blue);
+      background: white !important;
+      font-size: 1.1rem;
+      border-left: none;
+      border-right: none;
+    }
+    .score-table td, .score-table th {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .score-table .score-strong {
+      background: var(--green) !important;
+      color: var(--green-ink);
+      font-weight: 800;
+    }
+    .score-table .score-mid {
+      background: #e8eef5 !important;
+      color: #263850;
+      font-weight: 700;
+    }
+    .score-table .score-weak {
+      background: #fffdf7 !important;
+      color: var(--amber-ink);
+      font-weight: 700;
+    }
+    figure {
+      margin: 20px auto 28px;
+      text-align: center;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(31, 45, 61, 0.10);
+    }
+    strong { color: var(--ink); }
+    p + table, ul + table { margin-top: 20px; }
+    @media print {
+      body { background: white; }
+      aside { display: none; }
+      .site-nav { display: none; }
+      .shell { display: block; width: auto; margin: 0; }
+      main {
+        width: auto;
+        margin: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+    @media (max-width: 820px) {
+      body { padding-top: 118px; }
+      .site-nav-inner {
+        width: min(980px, calc(100vw - 24px));
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .shell {
+        display: block;
+        width: min(980px, calc(100vw - 24px));
+      }
+      aside {
+        position: relative;
+        top: auto;
+        max-height: none;
+        margin-bottom: 16px;
+      }
+      aside nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .toc-title { grid-column: 1 / -1; }
+      .toc-link.level-2, .toc-link.level-3 { padding-left: 9px; }
+    }
+    @media (max-width: 720px) {
+      .site-nav { padding: 8px 0; }
+      .site-nav-inner { width: min(100vw - 16px, 980px); }
+      .shell { width: min(100vw - 16px, 980px); margin: 8px auto; }
+      main { padding: 24px; }
+      aside { padding: 14px; border-radius: 12px; }
+      .doc-title { font-size: 1.65rem; }
+      table { font-size: 0.86rem; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+
+      <a class="site-brand" href="../index.html">AI 产品经理技术学习</a>
+      <div class="site-links" aria-label="站点导航">
+        <a href="../index.html">首页</a>
+        <a class="active" href="knowledge-map.html">全景手册</a>
+        <a href="course-review.html">复习手册</a>
+      </div>
+    
+    </div>
+  </header>
+  <div class="shell" id="top">
+    <aside aria-label="目录">
+      <nav>
+<a class="toc-title" href="#top">AI产品经理AI技术全景图与本质逻辑手册</a>
+<a class="toc-link level-1" href="#一张总图AI-产品的七层结构">一张总图：AI 产品的七层结构</a>
+<a class="toc-link level-1" href="#最重要的心智模型">最重要的心智模型</a>
+<a class="toc-link level-1" href="#第一部分这些知识点的本质">第一部分：这些知识点的本质</a>
+<a class="toc-link level-2" href="#本质压缩成一句话">本质压缩成一句话</a>
+<a class="toc-link level-2" href="#技术增强对象矩阵">技术增强对象矩阵</a>
+<a class="toc-link level-1" href="#第二部分知识点之间如何关联">第二部分：知识点之间如何关联</a>
+<a class="toc-link level-2" href="#关系一提示词RAG工具调用不是替代关系">关系一：提示词、RAG、工具调用不是替代关系</a>
+<a class="toc-link level-2" href="#关系二智能体与工作流像调度员和生产线">关系二：智能体与工作流像“调度员”和“生产线”</a>
+<a class="toc-link level-2" href="#关系三RAG-与-Function-call-的边界">关系三：RAG 与 Function call 的边界</a>
+<a class="toc-link level-2" href="#关系四微调在更深一层">关系四：微调在更深一层</a>
+<a class="toc-link level-1" href="#第三部分AI-产品经理的决策地图">第三部分：AI 产品经理的决策地图</a>
+<a class="toc-link level-2" href="#三轴判断知识流程动作">三轴判断：知识、流程、动作</a>
+<a class="toc-link level-2" href="#选型决策树">选型决策树</a>
+<a class="toc-link level-2" href="#PRD-中必须写清的-AI-特有内容">PRD 中必须写清的 AI 特有内容</a>
+<a class="toc-link level-1" href="#第四部分用通俗语言理解关键概念">第四部分：用通俗语言理解关键概念</a>
+<a class="toc-link level-2" href="#为什么会幻觉">为什么会幻觉</a>
+<a class="toc-link level-2" href="#为什么-AI-产品难做">为什么 AI 产品难做</a>
+<a class="toc-link level-1" href="#第五部分全景复习提纲">第五部分：全景复习提纲</a>
+<a class="toc-link level-2" href="#最后的主线从会聊天到能交付">最后的主线：从会聊天到能交付</a>
+      </nav>
+    </aside>
+    <main>
+<h1 class="doc-title" id="document-title"><strong>AI 技术全景图
+与本质逻辑手册</strong></h1>
+<p>基于《AI产品经理先修课-AI技术篇复习手册》的进阶理解版</p>
+<table class="callout-table"><tr><th class="">核心结论：AI 产品不是把一个大模型放进页面里，而是围绕一个用户目标，把模型、上下文、知识、流程、工具、评测和安全边界组织成一个可靠系统。</th></tr></table>
+<h1 id="一张总图AI-产品的七层结构">一张总图：AI 产品的七层结构</h1>
+<table class=""><tr><th class="">层级</th><th class="">解决的本质问题</th><th class="">典型能力</th><th class="">产品经理要问的问题</th></tr>
+<tr><td class="row-head">用户任务层</td><td class="">用户到底要完成什么</td><td class="">场景、目标、验收标准</td><td class="">成功结果长什么样？失败会造成什么？</td></tr>
+<tr><td class="row-head">交互表达层</td><td class="">用户如何把意图说清楚</td><td class="">UI、对话、提示词模板</td><td class="">用户需要自由输入，还是结构化填写？</td></tr>
+<tr><td class="row-head">任务编排层</td><td class="">复杂任务如何拆解执行</td><td class="">智能体、工作流、多步骤规划</td><td class="">哪些步骤稳定，哪些需要模型判断？</td></tr>
+<tr><td class="row-head">知识上下文层</td><td class="">模型缺什么外部知识</td><td class="">RAG、知识库、长期记忆</td><td class="">答案依据来自哪里，能否追溯？</td></tr>
+<tr><td class="row-head">工具行动层</td><td class="">模型如何连接外部世界</td><td class="">Function call、插件、MCP</td><td class="">哪些动作可自动执行，哪些要确认？</td></tr>
+<tr><td class="row-head">模型能力层</td><td class="">底座智能能做什么</td><td class="">通用模型、垂直模型、微调模型</td><td class="">需要多强模型，成本和效果如何平衡？</td></tr>
+<tr><td class="row-head">评测治理层</td><td class="">系统是否可靠可控</td><td class="">测试集、监控、安全、权限</td><td class="">怎样知道它真的变好了？</td></tr></table>
+<h1 id="最重要的心智模型">最重要的心智模型</h1>
+<ul>
+<li>大模型像一个很会表达的通才：它擅长理解和生成，但默认不保证事实正确，也不会天然行动。</li>
+<li>提示词不是咒语，而是把任务规格写给模型看的接口文档。</li>
+<li>RAG 不是更聪明的模型，而是把证据先找出来，让模型基于证据回答。</li>
+<li>工作流不是智能体的反面，而是智能体可以调用的稳定生产线。</li>
+<li>Function call 和 MCP 不是让模型“更懂”，而是让模型“能做事、能接系统”。</li>
+<li>微调不是万能升级包，而是在数据、成本、安全或稳定性达到阈值后，才值得做的深度定制。</li>
+</ul>
+<p><strong>从一次 AI 请求到一个可靠 AI 产品</strong></p>
+<table class="flow-table"><tr><th class="">用户目标</th><th class="arrow-cell">→</th><th class="">提示词 说清要求</th><th class="arrow-cell">→</th><th class="">RAG 补充证据</th><th class="arrow-cell">→</th><th class="">工作流 拆成步骤</th><th class="arrow-cell">→</th><th class="">工具调用 执行动作</th><th class="arrow-cell">→</th><th class="">评测 验证结果</th></tr></table>
+<h1 id="第一部分这些知识点的本质">第一部分：这些知识点的本质</h1>
+<table class=""><tr><th class="">知识点</th><th class="">一句话本质</th><th class="">它增强了什么</th><th class="">常见误解</th></tr>
+<tr><td class="row-head">大模型</td><td class="">从海量数据中学到语言和知识模式的概率生成器</td><td class="">理解、生成、推理的底座</td><td class="">以为它天然等于真理或数据库</td></tr>
+<tr><td class="row-head">提示词</td><td class="">用自然语言写出来的任务规格说明</td><td class="">指令清晰度、输出可控性</td><td class="">以为多写字就一定更好</td></tr>
+<tr><td class="row-head">智能体</td><td class="">围绕目标自主选择能力的应用入口</td><td class="">意图理解、规划、能力选择</td><td class="">以为只要有聊天框就是智能体</td></tr>
+<tr><td class="row-head">工作流</td><td class="">把复杂任务拆成稳定节点的生产线</td><td class="">稳定性、可复用、可测试</td><td class="">以为流程越复杂越高级</td></tr>
+<tr><td class="row-head">RAG</td><td class="">检索证据后再生成回答</td><td class="">知识新鲜度、私有知识、可追溯</td><td class="">以为能消除所有幻觉</td></tr>
+<tr><td class="row-head">Function call</td><td class="">让模型选择工具并填参数调用外部系统</td><td class="">行动能力、实时数据、系统连接</td><td class="">以为模型自己会安全执行一切</td></tr>
+<tr><td class="row-head">MCP</td><td class="">把外部工具和数据接入方式标准化</td><td class="">集成效率、生态复用</td><td class="">以为它替代业务设计</td></tr>
+<tr><td class="row-head">微调</td><td class="">用领域数据改变或强化模型行为</td><td class="">垂直能力、稳定风格、长期成本</td><td class="">以为应该作为第一方案</td></tr></table>
+<h2 id="本质压缩成一句话">本质压缩成一句话</h2>
+<table class="callout-table"><tr><th class="">AI 产品公式：AI 产品能力 = 模型能力 × 上下文质量 × 流程设计 × 工具连接 × 评测治理。任何一项为零，产品都会在真实场景里掉链子。</th></tr></table>
+<h2 id="技术增强对象矩阵">技术增强对象矩阵</h2>
+<table class="score-table"><tr><th class=""></th><th class="">说清楚</th><th class="">懂业务</th><th class="">会拆步骤</th><th class="">能行动</th><th class="">更专业</th><th class="">更可靠</th></tr>
+<tr><td class="row-head">提示词</td><td class="score-strong">强</td><td class="score-weak">弱</td><td class="score-mid">中</td><td class="score-weak">弱</td><td class="score-weak">弱</td><td class="score-mid">中</td></tr>
+<tr><td class="row-head">RAG</td><td class="score-mid">中</td><td class="score-strong">强</td><td class="score-weak">弱</td><td class="score-weak">弱</td><td class="score-weak">弱</td><td class="score-mid">中</td></tr>
+<tr><td class="row-head">工作流</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-strong">强</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-strong">强</td></tr>
+<tr><td class="row-head">智能体</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-strong">强</td><td class="score-mid">中</td><td class="score-mid">中</td></tr>
+<tr><td class="row-head">Function call/MCP</td><td class="score-weak">弱</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-strong">强</td><td class="score-weak">弱</td><td class="score-mid">中</td></tr>
+<tr><td class="row-head">微调</td><td class="score-weak">弱</td><td class="score-mid">中</td><td class="score-weak">弱</td><td class="score-weak">弱</td><td class="score-strong">强</td><td class="score-mid">中</td></tr>
+<tr><td class="row-head">评测治理</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-mid">中</td><td class="score-strong">强</td></tr></table>
+<h1 id="第二部分知识点之间如何关联">第二部分：知识点之间如何关联</h1>
+<h2 id="关系一提示词RAG工具调用不是替代关系">关系一：提示词、RAG、工具调用不是替代关系</h2>
+<table class=""><tr><th class="">问题类型</th><th class="">应该补哪一层</th><th class="">为什么</th></tr>
+<tr><td class="row-head">用户说得不清楚</td><td class="">提示词/交互结构</td><td class="">先把任务、背景、格式、限制说清楚。</td></tr>
+<tr><td class="row-head">模型不知道公司内部资料</td><td class="">RAG/知识库</td><td class="">问题不在模型不聪明，而是缺证据。</td></tr>
+<tr><td class="row-head">需要查实时状态或改业务系统</td><td class="">Function call/MCP</td><td class="">知识库只提供资料，动作需要连接外部系统。</td></tr>
+<tr><td class="row-head">任务有固定步骤</td><td class="">工作流</td><td class="">把不稳定的大任务拆成可测试小任务。</td></tr>
+<tr><td class="row-head">用户意图多变，需要选择能力</td><td class="">智能体</td><td class="">让智能体判断该走哪条提示词、工作流或工具。</td></tr>
+<tr><td class="row-head">高频、强垂直、强安全</td><td class="">微调/私有模型</td><td class="">当 Prompt、RAG 和工具都不足以满足稳定性或成本要求时再上。</td></tr></table>
+<h2 id="关系二智能体与工作流像调度员和生产线">关系二：智能体与工作流像“调度员”和“生产线”</h2>
+<table class="flow-table"><tr><th class="">用户表达需求</th><th class="arrow-cell">→</th><th class="">智能体理解意图</th><th class="arrow-cell">→</th><th class="">选择工作流/工具</th><th class="arrow-cell">→</th><th class="">工作流稳定执行</th><th class="arrow-cell">→</th><th class="">模型整合结果</th><th class="arrow-cell">→</th><th class="">用户获得答案</th></tr></table>
+<p>通俗理解：智能体负责判断“该做什么、该用哪个能力”；工作流负责把“怎么做”固定下来。一个好产品通常两者都需要：入口要灵活，执行要稳定。</p>
+<h2 id="关系三RAG-与-Function-call-的边界">关系三：RAG 与 Function call 的边界</h2>
+<table class=""><tr><th class="">如果用户问</th><th class="">更像 RAG</th><th class="">更像 Function call</th></tr>
+<tr><td class="row-head">退换货规则是什么？</td><td class="">查公司制度文档</td><td class="">如果要直接提交退款申请，则调用订单系统</td></tr>
+<tr><td class="row-head">我的订单到哪了？</td><td class="">不适合只查静态知识库</td><td class="">查订单数据库或物流接口</td></tr>
+<tr><td class="row-head">帮我写一份基于研报的分析</td><td class="">检索研报并引用证据</td><td class="">如需拉取实时股价，再调行情接口</td></tr>
+<tr><td class="row-head">帮我订明天去上海的票</td><td class="">可检索政策或说明</td><td class="">查票、下单、支付都属于工具动作</td></tr></table>
+<h2 id="关系四微调在更深一层">关系四：微调在更深一层</h2>
+<table class="callout-table"><tr><th class="">判断原则：提示词、RAG、工作流、工具调用主要是在模型外部组织能力；微调是在模型内部改变能力。外部组织能解决的，通常先不要动内部模型。</th></tr></table>
+<table class="flow-table"><tr><th class="">提示词优化</th><th class="arrow-cell">→</th><th class="">RAG 补知识</th><th class="arrow-cell">→</th><th class="">工作流拆步骤</th><th class="arrow-cell">→</th><th class="">工具调用补动作</th><th class="arrow-cell">→</th><th class="">评测仍不达标</th><th class="arrow-cell">→</th><th class="">再评估微调</th></tr></table>
+<h1 id="第三部分AI-产品经理的决策地图">第三部分：AI 产品经理的决策地图</h1>
+<h2 id="三轴判断知识流程动作">三轴判断：知识、流程、动作</h2>
+<table class="score-table"><tr><th class=""></th><th class="">低</th><th class="score-mid">中</th><th class="">高</th></tr>
+<tr><td class="row-head">知识依赖</td><td class="">模型常识即可</td><td class="">少量上下文或资料</td><td class="">强依赖私有/最新/专业知识</td></tr>
+<tr><td class="row-head">流程复杂度</td><td class="">单轮生成即可</td><td class="">可拆 2-5 个步骤</td><td class="">多节点、多分支、需状态管理</td></tr>
+<tr><td class="row-head">动作风险</td><td class="">只给建议</td><td class="">可调用查询类工具</td><td class="">会写入系统、发消息、付款或修改数据</td></tr></table>
+<p>怎么用这张表：如果某一轴是“高”，就不能只靠一句提示词。知识依赖高就设计 RAG；流程复杂高就设计工作流；动作风险高就设计权限、确认和审计。</p>
+<h2 id="选型决策树">选型决策树</h2>
+<table class=""><tr><th class="">判断问题</th><th class="">如果是</th><th class="">优先方案</th></tr>
+<tr><td class="row-head">问题是否只是输出不稳定？</td><td class="">是</td><td class="">先优化提示词、模板、示例和输出格式。</td></tr>
+<tr><td class="row-head">是否缺外部知识？</td><td class="">是</td><td class="">建设知识库/RAG，并要求答案引用来源。</td></tr>
+<tr><td class="row-head">是否需要多个固定步骤？</td><td class="">是</td><td class="">拆成工作流，逐节点测试。</td></tr>
+<tr><td class="row-head">是否需要模型自己选择能力？</td><td class="">是</td><td class="">做智能体，并明确每个能力的触发条件。</td></tr>
+<tr><td class="row-head">是否要查实时数据或执行动作？</td><td class="">是</td><td class="">接 Function call、插件或 MCP，并设计权限。</td></tr>
+<tr><td class="row-head">外部增强后仍不够稳定或成本过高？</td><td class="">是</td><td class="">准备数据和评测，评估微调或私有模型。</td></tr></table>
+<h2 id="PRD-中必须写清的-AI-特有内容">PRD 中必须写清的 AI 特有内容</h2>
+<ul>
+<li>输入和输出边界：用户能输入什么，输出是自然语言、表格、文件、图片，还是写入业务系统。</li>
+<li>上下文来源：模型基于哪些资料回答，资料如何更新，是否展示引用，没检索到时怎么办。</li>
+<li>工具权限：哪些工具可自动调用，哪些调用前必须二次确认，哪些动作要审计或回滚。</li>
+<li>失败和评测：工具超时、答非所问、成本超限时如何兜底；用准确率、召回率、满意度、成本、延迟和安全事件评估。</li>
+</ul>
+<h1 id="第四部分用通俗语言理解关键概念">第四部分：用通俗语言理解关键概念</h1>
+<table class=""><tr><th class="">概念</th><th class="">生活类比</th><th class="">更准确的理解</th></tr>
+<tr><td class="row-head">大模型</td><td class="">读过很多书、表达很强的通才</td><td class="">它会根据上下文生成最可能的回答，但需要外部机制保证事实和动作。</td></tr>
+<tr><td class="row-head">提示词</td><td class="">给新人写岗位任务说明</td><td class="">越能说清背景、目标、格式、限制，输出越稳定。</td></tr>
+<tr><td class="row-head">RAG</td><td class="">开卷考试时先翻资料再答题</td><td class="">不是让学生变聪明，而是让答案有依据。</td></tr>
+<tr><td class="row-head">工作流</td><td class="">厨房出餐 SOP</td><td class="">每一步可检查、可替换、可复用，适合稳定生产。</td></tr>
+<tr><td class="row-head">智能体</td><td class="">会判断先做什么的助理</td><td class="">它可以决定查资料、走流程、调工具，最后交付结果。</td></tr>
+<tr><td class="row-head">Function call</td><td class="">给助理系统账号和操作按钮</td><td class="">模型不只是说，还能通过接口做事。</td></tr>
+<tr><td class="row-head">MCP</td><td class="">统一插座标准</td><td class="">不同工具按同一规范接入，减少重复适配。</td></tr>
+<tr><td class="row-head">微调</td><td class="">把通才送去专业训练</td><td class="">需要大量高质量训练材料和评测，成本更高但可能更稳定。</td></tr></table>
+<h2 id="为什么会幻觉">为什么会幻觉</h2>
+<p>大模型的默认目标不是“证明事实”，而是“基于上下文生成最像合理答案的文本”。当问题缺资料、语义模糊或模型记忆过时时，它仍然会努力给出一个流畅答案，于是幻觉就出现了。</p>
+<table class=""><tr><th class="">幻觉来源</th><th class="">产品上的缓解方法</th></tr>
+<tr><td class="row-head">缺少事实依据</td><td class="">RAG、引用来源、拒答策略</td></tr>
+<tr><td class="row-head">问题表述模糊</td><td class="">结构化输入、追问、提示词模板</td></tr>
+<tr><td class="row-head">任务跨度太大</td><td class="">工作流拆解、中间结果检查</td></tr>
+<tr><td class="row-head">模型能力不足</td><td class="">换更强模型、垂直模型或微调</td></tr>
+<tr><td class="row-head">工具返回异常</td><td class="">错误处理、重试、人工兜底</td></tr></table>
+<h2 id="为什么-AI-产品难做">为什么 AI 产品难做</h2>
+<table class="callout-table"><tr><th class="">难点：传统软件像确定性的机器，同样输入通常得到同样输出；AI 产品像一个会推理但会犯错的协作者。产品经理要做的不是追求“永不犯错”，而是设计边界、证据、流程、权限和评测，让错误可发现、可控制、可改进。</th></tr></table>
+<h1 id="第五部分全景复习提纲">第五部分：全景复习提纲</h1>
+<table class=""><tr><th class="">模块</th><th class="">你要真正理解的问题</th><th class="">检验自己是否懂了</th></tr>
+<tr><td class="row-head">模型原理</td><td class="">为什么模型会生成，也为什么会幻觉</td><td class="">能解释“像答案”和“真答案”的差别</td></tr>
+<tr><td class="row-head">提示词</td><td class="">怎样把模糊需求变成模型可执行任务</td><td class="">能写出角色、背景、任务、格式、约束</td></tr>
+<tr><td class="row-head">智能体</td><td class="">怎样把一次对话变成一个应用入口</td><td class="">能定义能力边界和触发条件</td></tr>
+<tr><td class="row-head">工作流</td><td class="">怎样把复杂任务拆成可测试生产线</td><td class="">能画出输入、节点、输出和失败兜底</td></tr>
+<tr><td class="row-head">RAG</td><td class="">怎样把外部知识变成回答依据</td><td class="">能解释分块、向量化、检索、增强提示</td></tr>
+<tr><td class="row-head">Function call/MCP</td><td class="">怎样让模型连接外部世界</td><td class="">能区分工具定义、参数、权限、返回值</td></tr>
+<tr><td class="row-head">微调</td><td class="">什么时候才值得改变模型内部能力</td><td class="">能说明为什么不是第一选择</td></tr>
+<tr><td class="row-head">评测治理</td><td class="">怎样判断 AI 产品可靠</td><td class="">能设计测试集、指标和人工审核机制</td></tr></table>
+<h2 id="最后的主线从会聊天到能交付">最后的主线：从会聊天到能交付</h2>
+<table class="flow-table"><tr><th class="">会聊天</th><th class="arrow-cell">→</th><th class="">会按要求输出</th><th class="arrow-cell">→</th><th class="">会查资料</th><th class="arrow-cell">→</th><th class="">会拆任务</th><th class="arrow-cell">→</th><th class="">会调工具</th><th class="arrow-cell">→</th><th class="">会被评测和治理</th><th class="arrow-cell">→</th><th class="">能稳定交付</th></tr></table>
+<p><strong>学完这组知识后，最重要的不是记住每个名词，而是形成一条主线：AI 产品落地，就是把不稳定的生成能力，逐步包进上下文、流程、工具、权限和评测之中，让它从“能演示”走向“能交付”。</strong></p>
+    </main>
+  </div>
+</body>
+</html>

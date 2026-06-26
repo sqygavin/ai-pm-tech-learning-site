@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 产品经理技术学习</title>
+  <style>
+    :root {
+      --ink: #12213a;
+      --muted: #637083;
+      --blue: #2f6fb4;
+      --blue-soft: #eaf2fb;
+      --line: #d8e0ea;
+      --fill: #f6f8fb;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(47, 111, 180, 0.12), transparent 32rem),
+        linear-gradient(180deg, #f3f6fb 0%, #edf2f7 100%);
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.72;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid rgba(47, 111, 180, 0.25);
+      outline-offset: 4px;
+    }
+
+    main {
+      width: min(980px, calc(100vw - 32px));
+      margin: 24px auto;
+      padding: 54px 60px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 20px 64px rgba(31, 45, 61, 0.11);
+    }
+
+    header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .docs {
+      display: grid;
+      gap: 26px;
+      margin-top: 34px;
+    }
+
+    .doc {
+      display: block;
+      padding: 22px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfe;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .doc:hover {
+      border-color: #b9cbe0;
+      box-shadow: 0 12px 30px rgba(31, 45, 61, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .doc h2 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.35;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--blue-soft), rgba(234, 242, 251, 0));
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      letter-spacing: 0;
+    }
+
+    .points-title {
+      margin: 18px 0 8px;
+      color: var(--ink);
+      font-weight: 760;
+    }
+
+    ul {
+      margin: 0 0 0 1.2em;
+      padding: 0;
+      color: #41516a;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        width: min(100vw - 16px, 980px);
+        margin: 8px auto;
+        padding: 24px;
+      }
+
+      .doc {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AI 产品经理技术学习</h1>
+      <p class="subtitle">两份可编辑、可分享的 AI 技术学习文档。</p>
+    </header>
+
+    <section class="docs" aria-label="HTML 文档列表">
+      <a class="doc" href="docs/knowledge-map.html">
+        <h2>AI产品经理AI技术全景图与本质逻辑手册</h2>
+        <p class="points-title">内容要点</p>
+        <ul>
+          <li>建立 AI 产品的七层结构：任务、表达、编排、知识、行动、模型、治理。</li>
+          <li>解释提示词、RAG、工作流、智能体、MCP、微调之间的关系。</li>
+          <li>提供技术增强对象矩阵和选型决策树，帮助做产品方案判断。</li>
+        </ul>
+      </a>
+
+      <a class="doc" href="docs/course-review.html">
+        <h2>AI产品经理先修课-AI技术篇复习手册</h2>
+        <p class="points-title">内容要点</p>
+        <ul>
+          <li>按 12 节课程整理核心知识点、产品经理判断点和易混点。</li>
+          <li>保留 37 张原课件重点图片，方便回看课程中的关键图示。</li>
+          <li>适合系统复习、按章节查找概念，以及快速回到原课件脉络。</li>
+        </ul>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
